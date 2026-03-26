@@ -1,4 +1,4 @@
-const randomId = () => `${Date.now()}${Cypress._.random(1000, 9999)}`;
+const randomId = () => `${Cypress._.random(1000, 9999)}`;
 
 export const buildUserPayload = (overrides = {}) => {
   const id = randomId();

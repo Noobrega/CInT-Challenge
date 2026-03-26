@@ -1,20 +1,31 @@
-import { selectors } from '../support/selectors';
-
 class LoginPage {
+  selectors = {
+    emailInput: 'input[data-testid="email"], input[name="email"], input[type="email"]',
+    passwordInput: 'input[data-testid="senha"], input[data-testid="password"], input[name="senha"], input[name="password"], input[type="password"]',
+    submitButton: 'button[data-testid="entrar"], button[type="submit"]'
+  };
+
   visit() {
     cy.visit('/login');
   }
 
   fillEmail(email) {
-    cy.get(selectors.login.emailInput).first().clear().type(email);
+    cy.get(this.selectors.emailInput).first().clear().type(email);
   }
 
   fillPassword(password) {
-    cy.get(selectors.login.passwordInput).first().clear().type(password, { log: false });
+    cy.get(this.selectors.passwordInput).first().clear().type(password, { log: false });
   }
 
   submit() {
-    cy.contains('button', /^entrar$/i).click();
+    cy.get('body').then(($body) => {
+      if ($body.find(this.selectors.submitButton).length > 0) {
+        cy.get(this.selectors.submitButton).contains(/entrar/i).click();
+        return;
+      }
+
+      cy.contains('button', /entrar/i).click();
+    });
   }
 
   goToRegistration() {
@@ -29,7 +40,8 @@ class LoginPage {
 
   assertLoginPage() {
     cy.url().should('include', '/login');
-    cy.contains(/login|entrar/i).should('be.visible');
+    cy.get(this.selectors.emailInput).should('be.visible');
+    cy.get(this.selectors.passwordInput).should('be.visible');
   }
 }
 
