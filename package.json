@@ -1,0 +1,16 @@
+{
+  "name": "ciandt-qa-challenge",
+  "version": "1.0.0",
+  "description": "Automacao E2E e API com Cypress para o desafio QA da ServeRest.",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:e2e": "cypress run --spec \"cypress/e2e/frontend/**/*.cy.js\"",
+    "test:api": "cypress run --spec \"cypress/e2e/api/**/*.cy.js\"",
+    "test:all": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^14.5.4"
+  }
+}
