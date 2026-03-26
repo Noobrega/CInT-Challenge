@@ -1,16 +1,25 @@
 {
   "name": "ciandt-qa-challenge",
   "version": "1.0.0",
-  "description": "Automacao E2E e API com Cypress para o desafio QA da ServeRest.",
+  "description": "Cypress E2E and API automation for the QA challenge.",
   "private": true,
   "scripts": {
-    "cy:open": "cypress open",
-    "cy:run": "cypress run",
-    "test:e2e": "cypress run --spec \"cypress/e2e/frontend/**/*.cy.js\"",
-    "test:api": "cypress run --spec \"cypress/e2e/api/**/*.cy.js\"",
-    "test:all": "cypress run"
+    "test": "npx cypress run",
+    "cy:open": "npx cypress open",
+    "cy:install": "npx cypress install",
+    "cy:verify": "npx cypress verify",
+    "test:frontend": "npx cypress run --spec \"cypress/e2e/frontend/**/*.cy.js\"",
+    "test:api": "npx cypress run --spec \"cypress/e2e/api/**/*.cy.js\"",
+    "test:tag:positive": "npx cypress run --env grepTags=@positive",
+    "test:tag:alternative": "npx cypress run --env grepTags=@alternative",
+    "test:tag:negative": "npx cypress run --env grepTags=@negative",
+    "test:tag:checkout": "npx cypress run --env grepTags=@checkout",
+    "test:report": "npx cypress run --reporter cypress-mochawesome-reporter",
+    "report:open": "start cypress\\reports\\index.html"
   },
   "devDependencies": {
-    "cypress": "^14.5.4"
+    "cypress": "^14.5.4",
+    "cypress-mochawesome-reporter": "^4.0.2",
+    "mochawesome": "^7.1.4"
   }
 }
